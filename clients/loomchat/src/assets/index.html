@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#0f1115">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LoomChat</title>
 <style>
@@ -38,8 +38,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .more{color:var(--acc);font-size:13px;display:block;margin-top:4px;min-height:32px;text-align:left}
 .ts{font-size:11px;color:var(--mute);align-self:center;margin:8px 0 2px}
 .typing{align-self:flex-start;background:var(--ag);border-radius:18px;padding:8px 14px;color:var(--mute);font-size:13px;display:none}
-.in{display:flex;gap:6px;padding:8px 10px;background:var(--card);align-items:flex-end;flex:none}
-.in textarea{flex:1;background:var(--bg);border:0;border-radius:20px;padding:11px 14px;color:var(--ink);font:inherit;resize:none;max-height:140px;min-height:44px;outline:none}
+.in{display:flex;gap:6px;padding:8px 10px;background:var(--card);align-items:flex-end;flex:none;width:100%;box-sizing:border-box}
+.in textarea{flex:1;min-width:0;width:auto;font-size:17px !important;line-height:1.4;background:var(--bg);border:0;border-radius:20px;padding:11px 14px;color:var(--ink);font:inherit;resize:none;max-height:40vh;min-height:44px;outline:none}.in.typing #bPic,.in.typing #bImg{display:none}
 .send{width:44px;height:44px;border-radius:50%;background:var(--me);display:grid;place-items:center;color:#fff;flex:none}
 .send:disabled{opacity:.4}
 .state{color:var(--mute);text-align:center;padding:40px 24px}
@@ -70,9 +70,27 @@ button.tag{border:0;font-family:inherit;cursor:pointer;line-height:1.4}
 .hd{overflow:hidden}.ctxstrip{display:none;padding:4px 14px 6px;background:var(--card);border-top:1px solid var(--line)}.ctxstrip .ctxm{width:100%}.ctxstrip .ctxb{flex:1;width:auto}.hrow #cCtx{flex:none}
 .quota{gap:4px!important}.qrow{display:flex;align-items:center;gap:6px}.ql{width:16px;text-align:right}.qrow .qbar{width:70px;height:6px}.qrow .num{width:30px;text-align:right}
 #vChat .acts{gap:4px;padding:6px 8px 0}#vChat .acts button{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;padding:4px 0;min-height:48px;font-size:12px;border-radius:12px}
-.nolapi #bTerm,.nolapi #quota,.nolapi #cTag,.nolapi .acts button[data-t^="!cmd"]{display:none!important}
 [hidden]{display:none!important}
 .zv{position:fixed;inset:0;background:#000;z-index:60;overflow:hidden;touch-action:none}.zv[hidden]{display:none}.zv img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;transform-origin:0 0}.zv button{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(40,40,40,.8);color:#fff;font-size:22px;z-index:1}
+.b.pg{width:82%;box-sizing:border-box;padding:12px 14px;border-left:3px solid var(--acc);white-space:normal}.pt{display:flex;justify-content:space-between;gap:8px;font-weight:600}.pt b{color:var(--acc);white-space:nowrap}.pbar{height:10px;border-radius:5px;background:#1a1d24;margin:10px 0 8px;overflow:hidden}.pbar i{display:block;height:100%;border-radius:5px;background:var(--acc);transition:width .4s}.pst{font-size:13px;color:var(--mute)}.psteps{margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute)}.psteps li{padding:2px 0}.psteps .d{color:var(--ok)}.psteps .c{color:var(--ink);font-weight:600}.psteps .x{color:#fa5252;font-weight:600}.b.pg.ok{border-left-color:var(--ok)}.b.pg.ok .pbar i{background:var(--ok)}.b.pg.ok .pt b{color:var(--ok)}.b.pg.ko{border-left-color:#fa5252}.b.pg.ko .pbar i{background:#fa5252}.b.pg.ko .pt b{color:#fa5252}
+.pstick{position:sticky;top:-12px;z-index:5;margin:-12px -12px 4px;padding:6px 12px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}.pstick button{all:unset;display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}.pstick .pn{flex:0 1 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.pstick .pb{flex:1;height:6px;border-radius:3px;background:#1a1d24;overflow:hidden}.pstick .pb i{display:block;height:100%;background:var(--acc)}.pstick b{color:var(--acc);font-size:12px;min-width:36px;text-align:right}
+.hpg{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px}.hpg .ht{color:var(--ink);max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.hpg .hb{flex:1;height:5px;border-radius:3px;background:#1f2430;overflow:hidden}.hpg .hb i{display:block;height:100%;background:var(--acc)}.hpg b{color:var(--acc);font-weight:600;min-width:30px;text-align:right}
+.b.cd{width:82%;box-sizing:border-box;padding:12px 14px;white-space:normal}.b.cd.todo{border-left:3px solid var(--ok)}.b.cd.qq{border-left:3px solid var(--wait)}.ch{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-bottom:8px}.ch small{color:var(--mute);font-weight:500;font-size:13px;white-space:nowrap}.cl{list-style:none;margin:0;padding:0}.cl li{display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14px}.bx{width:18px;height:18px;border-radius:5px;border:2px solid #555c6a;flex:none;margin-top:1px;display:grid;place-items:center;font-size:12px;font-style:normal;box-sizing:border-box}.cl .dn .bx{background:var(--ok);border-color:var(--ok);color:#0f1115}.cl .dn span{color:var(--mute);text-decoration:line-through}.cl .cur span{font-weight:600}.cl .cur .bx{border-color:var(--acc)}.qt{margin-bottom:6px}.b.cd .opt{display:flex;width:100%;gap:10px;align-items:center;padding:10px;border:1px solid #343a46;border-radius:12px;margin:6px 0;font:inherit;font-size:14px;color:var(--ink);background:none;text-align:left}.b.cd .opt.on{border-color:var(--wait);background:#2e2a1a}.b.cd .opt.on .bx{background:var(--wait);border-color:var(--wait);color:#0f1115}.b.cd .opt:disabled{opacity:.75}.qsend{display:block;width:100%;margin-top:8px;padding:10px;border:0;border-radius:12px;background:var(--wait);color:#111;font:inherit;font-weight:700}.qsend:disabled{opacity:.4}
+.fcard{display:flex;align-items:center;gap:10px;margin-top:4px;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);color:inherit;font:inherit;text-align:left;width:100%;max-width:300px;box-sizing:border-box}.fcard .fic{flex:none;width:36px;height:44px;border-radius:6px;background:var(--fc,#5c636e);display:grid;place-items:end center;padding-bottom:5px;box-sizing:border-box;font-size:9.5px;font-weight:700;color:#fff;letter-spacing:.03em;clip-path:polygon(0 0,70% 0,100% 22%,100% 100%,0 100%)}.fcard .fmeta{flex:1;min-width:0}.fcard .fn{font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}.fcard .fs{font-size:12px;opacity:.7;margin-top:2px}.fcard .fdl{flex:none;width:32px;height:32px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.12)}
+
+/* ---- Desktop: two panes, Element-style ---- */
+@media (min-width:900px){
+  body{display:flex}
+  #vList{display:flex;width:340px;flex:none;border-right:1px solid var(--line);background:var(--card)}
+  body:has(#vLogin.on) #vList{display:none}
+  #vChat.on,#vTerm.on,#vLogin.on{flex:1;min-width:0}
+  #bBack{display:none}
+  .row.cur{background:var(--ag)}
+  .row:hover{background:#ffffff08}
+  .b{max-width:min(82%,720px)}
+  body:not(:has(#vChat.on)):not(:has(#vTerm.on)):not(:has(#vLogin.on))::after{content:"Select a conversation";flex:1;display:grid;place-items:center;color:var(--mute);font-size:15px}
+}
+.nolapi #bTerm,.nolapi #quota,.nolapi #cTag,.nolapi .acts button[data-t^="!cmd"]{display:none!important}
 </style></head><body>
 
 <section id="vLogin" class="view">
@@ -83,6 +101,7 @@ button.tag{border:0;font-family:inherit;cursor:pointer;line-height:1.4}
   <input id="lUser" placeholder="Username" autocomplete="username" autocapitalize="none" required>
   <input id="lPass" type="password" placeholder="Password" autocomplete="current-password" required>
   <input id="lTok" placeholder="Registration token" autocomplete="off" autocapitalize="none" hidden>
+  <input id="lApi" placeholder="Loom API URL (optional)" autocomplete="url" autocapitalize="none" inputmode="url">
   <button id="lBtn">Sign in</button>
   <p><a href="#" id="lMode" style="color:var(--me)">Create an account</a></p>
   <p id="lErr" style="color:#ffb4b4"></p>
@@ -99,7 +118,7 @@ button.tag{border:0;font-family:inherit;cursor:pointer;line-height:1.4}
 <section id="vChat" class="view">
  <div class="top"><button class="ib" id="bBack" aria-label="Back">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-  <div class="av" id="cAv"></div><div class="hd"><h1 id="cName"></h1><button class="tag" id="cTag" hidden aria-label="Edit project tag"></button></div><button class="ib" id="bBubble" aria-label="Open as floating bubble" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></button><button class="ib" id="bTerm" aria-label="Terminal" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-5-6-5M12 19h8"/></svg></button><button class="ib" id="bLater" aria-label="Pin conversation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg></button></div>
+  <div class="av" id="cAv"></div><div class="hd"><h1 id="cName"></h1><button class="tag" id="cTag" hidden aria-label="Edit project tag"></button></div><button class="ib" id="bBubble" aria-label="Open as floating bubble" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></button><button class="ib" id="bTerm" aria-label="Terminal" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-5-6-5M12 19h8"/></svg></button><button class="ib" id="bWipe" aria-label="Clear conversation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg></button><button class="ib" id="bLater" aria-label="Pin conversation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg></button></div>
  <div class="ctxstrip" id="cCtx"></div><div class="noterow"><button class="cnote empty" id="cNote">📝 Add a note</button><button class="freeb" id="bFree">Free</button></div>
  <div class="err" id="eChat"></div>
  <div class="msgs" id="msgs"></div>
@@ -144,14 +163,14 @@ async function api(method,path,body,raw,tok){
   let b=body;
   if(body&&!raw){h['Content-Type']='application/json';b=JSON.stringify(body);}
   if(raw)h['Content-Type']=body.type||'application/octet-stream';
-  const r=await fetch(HS+path,{method,headers:h,body:b,signal:method==='GET'&&AbortSignal.timeout?AbortSignal.timeout(path.includes('/sync')?45000:20000):undefined});
+  const r=await fetch(HS+path,{method,headers:h,body:b,signal:(method==='GET'||path.includes('/send/m.room.message/'))&&AbortSignal.timeout?AbortSignal.timeout(path.includes('/sync')?45000:method==='GET'?20000:15000):undefined});
   const j=await r.json().catch(()=>({}));
   if(r.status===401&&j.errcode==='M_UNKNOWN_TOKEN'){if(useTok===S.token)logout();throw new Error('Session expired, sign in again');}
   if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
   return j;
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}">${u}</a>`);
+const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>{let t='';for(;;){const m=u.match(/(?:[.,:;!?\]]|\)|&#39;|&quot;)$/);if(!m)break;if(m[0]===')'&&(u.match(/\(/g)||[]).length>=(u.match(/\)/g)||[]).length)break;t=m[0]+t;u=u.slice(0,-m[0].length);}return `<a href="${u}">${u}</a>${t}`;});
 function hhmm(ts){const d=new Date(ts),n=new Date();return d.toDateString()===n.toDateString()?d.toTimeString().slice(0,5):d.toLocaleDateString(undefined,{day:'2-digit',month:'2-digit'});}
 
 async function media(mxc,w){ // authenticated media → blob URL, cached
@@ -189,14 +208,16 @@ $('fLogin').onsubmit=async e=>{
     }
     if(!r.ok||!j.access_token)throw new Error(j.error||(REG?'Registration failed':'Login failed'));
     HS=hs;S.token=j.access_token;S.user=j.user_id;
-    try{localStorage.setItem('tok',S.token);localStorage.setItem('uid',S.user);if(typed)localStorage.setItem('hs',hs);else localStorage.removeItem('hs');}catch(e){}
+    try{localStorage.setItem('tok',S.token);localStorage.setItem('uid',S.user);if(typed)localStorage.setItem('hs',hs);else localStorage.removeItem('hs');const la=$('lApi').value.trim().replace(/\/+$/,'');if(la){localStorage.setItem('lapi',la);LAPI=la;document.documentElement.classList.remove('nolapi');}else{localStorage.removeItem('lapi');LAPI='';document.documentElement.classList.add('nolapi');}}catch(e){}
     $('lPass').value='';start();
   }catch(err){$('lErr').textContent=err.message;}finally{$('lBtn').disabled=false;}
 };
 function logout(){
+  OUTBOX=[];saveOutbox();
+  try{window.LoomNative&&LoomNative.stopSync&&LoomNative.stopSync();}catch(e){}
   if(S.token)fetch(HS+'/_matrix/client/v3/logout',{method:'POST',headers:{'Authorization':'Bearer '+S.token}}).catch(()=>{});
   if(termTimer){clearInterval(termTimer);termTimer=null;}GEN++;S={token:null,user:null,since:null,rooms:{},cur:null,syncing:false,blobs:{}};
-  try{localStorage.removeItem('tok');localStorage.removeItem('uid');}catch(e){}
+  try{localStorage.removeItem('cache');localStorage.removeItem('tok');localStorage.removeItem('uid');}catch(e){}
   show('vLogin');
 }
 $('bOut').onclick=async()=>{if(await ask('Sign out?'))logout();};
@@ -218,18 +239,20 @@ function ingest(j){
     if(r.timeline){
       if(r.timeline.limited&&!R.events.length)R.prev=r.timeline.prev_batch;
       if(r.timeline.limited&&R.events.length){R.events=[];R.prev=r.timeline.prev_batch;}
-      if(!R.prev&&!R.histDone)R.prev=r.timeline.prev_batch;
+      if(!R.prev&&!R.histDone&&!R.ctx)R.prev=r.timeline.prev_batch;
       for(const ev of r.timeline.events){
         if(ev.type==='m.room.redaction'){const tg=ev.redacts||(ev.content&&ev.content.redacts);R.events=R.events.filter(e=>e.event_id!==tg);continue;}
-        if(ev.type==='m.room.message'&&ev.content&&ev.content.msgtype&&!R.events.some(e=>e.event_id===ev.event_id))R.events.push(ev);}
+        if(takeEdit(R,ev))continue;
+        const tx=ev.unsigned&&ev.unsigned.transaction_id;if(tx){R.events=R.events.filter(e=>e.event_id!=='~'+tx);const n=OUTBOX.length;OUTBOX=OUTBOX.filter(o=>o.t!==tx);if(n!==OUTBOX.length)saveOutbox();}
+        if(ev.type==='m.room.message'&&ev.content&&ev.content.msgtype&&kept(R,ev)&&!R.events.some(e=>e.event_id===ev.event_id))R.events.push(ev);}
+      addPending(R);
     }
     for(const ev of ((r.ephemeral&&r.ephemeral.events)||[]))
       {if(ev.type==='m.typing')R.typing=ev.content.user_ids.some(u=>u!==S.user);
       if(ev.type==='m.receipt'){R.reads=R.reads||{};for(const [eid,rc] of Object.entries(ev.content))for(const u of Object.keys((rc['m.read']||{}))){if(u!==S.user)R.reads[u]=eid;}}}
   }
-  for(const id of Object.keys((j.rooms&&j.rooms.leave)||{}))delete S.rooms[id];
-  /* Accept invitations automatically: agents (and the bridge) open rooms by inviting you. */
   for(const id of Object.keys((j.rooms&&j.rooms.invite)||{}))api('POST',`/_matrix/client/v3/join/${encodeURIComponent(id)}`,{}).catch(()=>{});
+  for(const id of Object.keys((j.rooms&&j.rooms.leave)||{}))delete S.rooms[id];
 }
 function roomName(R){
   if(R.name)return R.name;
@@ -237,16 +260,25 @@ function roomName(R){
   if(others.length===1){const [u,m]=others[0];if(!R.avatar&&m.av)R.avatar=m.av;return m.name||u;}
   return (R.heroes||[]).join(', ')||'Room';
 }
+let cacheT=0;function saveCache(){const n=Date.now();if(n-cacheT<3000)return;cacheT=n;try{const rooms={};for(const [id,R] of Object.entries(S.rooms)){const c=Object.assign({},R,{typing:false});if(c.events.length>80){c.events=c.events.slice(-80);c.prev=null;c.histDone=false;c.ctx=true;}rooms[id]=c;}localStorage.setItem('cache',JSON.stringify({user:S.user,since:S.since,rooms}));if(window.LoomNative&&LoomNative.setRoomNames){const nm={};for(const R of Object.values(S.rooms))nm[R.id]=roomName(R);LoomNative.setRoomNames(JSON.stringify(nm));}}catch(e){}}
+function loadCache(){try{const c=JSON.parse(localStorage.getItem('cache')||'null');if(c&&c.user===S.user&&c.since&&!S.since){S.rooms=c.rooms||{};for(const R of Object.values(S.rooms)){if(!R.prev&&R.histDone&&(R.events||[]).length>=80){R.histDone=false;R.ctx=true;}}for(const R of Object.values(S.rooms))R.events=(R.events||[]).filter((e,i,a)=>!String(e.event_id).startsWith('~')&&a.findIndex(x=>x.event_id===e.event_id)===i);S.since=c.since;for(const R of Object.values(S.rooms))addPending(R);renderList();}}catch(e){}}
 async function syncLoop(){
-  if(S.syncing)return;S.syncing=true;const g=GEN,tok=S.token;
+  if(S.syncing)return;S.syncing=true;const g=GEN,tok=S.token;let fails=0;
+  if(window.LoomNative&&LoomNative.takeSync){try{LoomNative.startSync(tok,S.since||'',FILTER,S.user||'',HS);}catch(e){}
+    while(S.token&&g===GEN){let r={batches:[],err:''};try{r=JSON.parse(LoomNative.takeSync());}catch(e){}
+      if(g!==GEN)break;
+      if(r.batches.length){for(const j of r.batches){S.since=j.next_batch;ingest(j);}cacheT=0;saveCache();flushOutbox();$('eList').style.display='none';$('eChat').style.display='none';renderList();if(S.cur){renderChat();paintNote();}}
+      else if(r.err){for(const x of ['eList','eChat']){$(x).textContent=r.err==='net'?'No connection to the homeserver — retrying…':r.err;$(x).style.display='block';}if(/expired/.test(r.err)){logout();break;}}
+      await new Promise(res=>{window.loomSyncPing=res;setTimeout(res,2000);});}
+    if(g===GEN)S.syncing=false;return;}
   while(S.token&&g===GEN){
     try{
       const q=`/_matrix/client/v3/sync?filter=${encodeURIComponent(FILTER)}&timeout=${S.since?30000:0}`+(S.since?`&since=${S.since}`:'');
-      const j=await api('GET',q,null,false,tok);if(g!==GEN)break;S.since=j.next_batch;ingest(j);
+      const j=await api('GET',q,null,false,tok);if(g!==GEN)break;S.since=j.next_batch;ingest(j);fails=0;saveCache();flushOutbox();
       $('eList').style.display='none';$('eChat').style.display='none';
       renderList();if(S.cur){renderChat();paintNote();}
     }catch(e){
-      if(g!==GEN)break;for(const x of ['eList','eChat']){$(x).textContent=(/fetch|network|abort|timed? ?out/i.test(e.message+e.name)?'No connection to the homeserver — retrying…':'Offline — retrying… ('+e.message+')');$(x).style.display='block';}
+      if(g!==GEN)break;if(++fails<3){await new Promise(r=>setTimeout(r,fails*700));continue;}for(const x of ['eList','eChat']){$(x).textContent=(/fetch|network|abort|timed? ?out/i.test(e.message+e.name)?'No connection to the homeserver — retrying…':'Offline — retrying… ('+e.message+')');$(x).style.display='block';}
       await new Promise(r=>setTimeout(r,5000));
     }
   }
@@ -255,7 +287,12 @@ async function syncLoop(){
 
 /* ---------- list ---------- */
 function last(R){return R.events[R.events.length-1];}
-function preview(ev){if(!ev)return '';const c=ev.content||{};return c.msgtype==='m.image'?'Image':c.msgtype==='m.file'?'File: '+(c.body||''):(c.body||'').split('\n')[0];}
+function fileCard(c){const n=c.body||'file',m=/\.([a-z0-9]{1,5})$/i.exec(n),x=(m?m[1]:'file').toUpperCase(),C={PDF:'#e03131',DOC:'#1c7ed6',DOCX:'#1c7ed6',ODT:'#1c7ed6',XLS:'#2f9e44',XLSX:'#2f9e44',CSV:'#2f9e44',ODS:'#2f9e44',PPT:'#e8590c',PPTX:'#e8590c',ZIP:'#7950f2',APK:'#2f9e44',MP3:'#ae3ec9',MP4:'#ae3ec9',TXT:'#5c636e',MD:'#5c636e'},sz=(c.info||{}).size,h=sz==null?'':sz<1024?sz+' B':sz<1048576?(sz/1024).toFixed(0)+' KB':(sz/1048576).toFixed(1)+' MB';const b=document.createElement('button');b.className='fcard';b.style.setProperty('--fc',C[x]||'#5c636e');const i=document.createElement('span');i.className='fic';i.textContent=x.slice(0,4);const mt=document.createElement('span');mt.className='fmeta';const fn=document.createElement('span');fn.className='fn';fn.textContent=n.replace(/\.[a-z0-9]{1,5}$/i,'');const fs=document.createElement('div');fs.className='fs';fs.textContent=[x,h].filter(Boolean).join(' · ');mt.append(fn,fs);const dl=document.createElement('span');dl.className='fdl';dl.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>';b.append(i,mt,dl);b.onclick=()=>downloadFile(c);return b;}
+/* Agent cards come from room members: a malformed loom.* payload must not break the room or the list. */
+function preview(ev){try{return _preview(ev);}catch(e){return (ev&&ev.content&&typeof ev.content.body==='string')?ev.content.body.split('\n')[0]:'';}}
+function todoCard(d,t){try{_todoCard(d,t);}catch(e){d.textContent='(malformed todo card)';}}
+function questionCard(d,q,ev,R){try{_questionCard(d,q,ev,R);}catch(e){d.textContent='(malformed question card)';}}
+function _preview(ev){if(!ev)return '';const ER=Object.values(S.rooms).find(R=>R.edits&&R.edits[ev.event_id]);const c=ER?contentOf(ER,ev):(ev.content||{});if(c['loom.todo'])return '☑ '+(c['loom.todo'].title||'Todo')+' · '+(c['loom.todo'].done||[]).length+'/'+(c['loom.todo'].items||[]).length;if(c['loom.question'])return '❓ '+(c['loom.question'].question||'');if(c['loom.answer'])return '✓ '+(c['loom.answer'].choices||[]).join(', ');const pg=c['loom.progress'];if(pg)return (pg.title||'Task')+' · '+(pg.state==='done'?'Done ✓':pg.state==='failed'?'Failed ✗':Math.round(+pg.pct||0)+' %')+(pg.status?' · '+pg.status:'');return c.msgtype==='m.image'?'Image':c.msgtype==='m.file'?'File: '+(c.body||''):(c.body||'').split('\n')[0];}
 function renderList(){
   const rs=Object.values(S.rooms).map(R=>({R,l:last(R),n:roomName(R)}));
   rs.sort((a,b)=>((b.l&&b.l.origin_server_ts)||0)-((a.l&&a.l.origin_server_ts)||0));
@@ -264,8 +301,8 @@ function renderList(){
   if(SHARE){const bn=document.createElement('div');bn.className='share';const n=(SHARE.files||[]).length;bn.innerHTML=`Send ${n?n+' file'+(n>1?'s':''):''}${n&&SHARE.text?' + ':''}${SHARE.text?'text':''} to… <button id="shX">Cancel</button>`;box.appendChild(bn);setTimeout(()=>{const x=$('shX');if(x)x.onclick=()=>{SHARE=null;renderList();};});}
   if(!rs.length){box.innerHTML=S.since?'<div class="state">No conversations yet.</div>':'<div class="state">Connecting to Loom…</div>';return;}
   const sec=(t,arr,pill)=>{if(!arr.length)return;const h=document.createElement('div');h.className='sec';h.textContent=t;box.appendChild(h);
-    for(const x of arr){const b=document.createElement('button');b.className='row';
-      const pj=x.R.proj||(AG[x.R.id]||{}).project;b.innerHTML=`<div class="av"></div><div class="t"><b>${esc(x.n)}${pj?` <span class="tag">${esc(pj)}</span>`:''}</b>${x.R.note?`<span class="note">📝 ${esc(x.R.note)}</span>`:''}<small>${x.R.later?(x.R.unread>0?'<span style="color:var(--wait);font-weight:600">New message</span> · ':'')+esc(preview(x.l)):esc(preview(x.l))}</small></div>`+
+    for(const x of arr){const b=document.createElement('button');b.className='row'+(x.R.id===S.cur&&document.getElementById('vChat').classList.contains('on')?' cur':'');
+      const pj=x.R.proj||(AG[x.R.id]||{}).project;b.innerHTML=`<div class="av"></div><div class="t"><b>${esc(x.n)}${pj?` <span class="tag">${esc(pj)}</span>`:''}</b>${x.R.note?`<span class="note">📝 ${esc(x.R.note)}</span>`:''}<small>${x.R.later?(x.R.unread>0?'<span style="color:var(--wait);font-weight:600">New message</span> · ':'')+esc(preview(lastText(x.R)||x.l)):esc(preview(lastText(x.R)||x.l))}</small>${progLine(x.R)}</div>`+
         `<div class="rt">${(pill||(x.R.later&&x.R.unread>0))?`<span class="pill num">${x.R.unread}</span>`:`<span class="when num">${x.l?hhmm(x.l.origin_server_ts):''}</span>`}${ctxMeter((AG[x.R.id]||{}).ctx,(AG[x.R.id]||{}).ctx_live)}</div>`;
       avatarInto(b.firstChild,{...x.R,name:x.n,state:(AG[x.R.id]||{}).state});b.onclick=()=>{const sh=!!SHARE;openRoom(x.R.id);if(sh)deliverShare(x.R.id);};box.appendChild(b);}};
   sec('Pinned',later,false);sec('Waiting for you',wait,true);if(typeof pushNative==='function')pushNative([...wait,...work,...rest,...later]);sec('Working',work,false);sec('Others',rest,false);sec('Free',free,false);
@@ -284,26 +321,70 @@ async function downloadFile(c){
     }else{const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=c.body||'file';l.click();}
   }catch(e){$('eChat').textContent='Download failed: '+e.message;$('eChat').style.display='block';}}
 async function loadEarlier(R){
-  try{const j=await api('GET',`/_matrix/client/v3/rooms/${encodeURIComponent(R.id)}/messages?dir=b&limit=40&from=${encodeURIComponent(R.prev)}`);
-    const old=(j.chunk||[]).filter(ev=>ev.type==='m.room.message'&&ev.content&&ev.content.msgtype&&!R.events.some(e=>e.event_id===ev.event_id)).reverse();
+  try{if(!R.prev&&R.ctx){const first=R.events.find(e=>!String(e.event_id).startsWith('~'));if(!first){R.ctx=false;return;}const c=await api('GET',`/_matrix/client/v3/rooms/${encodeURIComponent(R.id)}/context/${encodeURIComponent(first.event_id)}?limit=0`);R.ctx=false;R.prev=c.start||null;if(!R.prev){R.histDone=true;renderChat();return;}}
+    const j=await api('GET',`/_matrix/client/v3/rooms/${encodeURIComponent(R.id)}/messages?dir=b&limit=100&from=${encodeURIComponent(R.prev)}`);
+    for(const ev of j.chunk||[])takeEdit(R,ev);
+    const old=(j.chunk||[]).filter(ev=>!isEdit(ev)&&ev.type==='m.room.message'&&ev.content&&ev.content.msgtype&&kept(R,ev)&&!R.events.some(e=>e.event_id===ev.event_id)).reverse();
     for(const ev of j.chunk||[])if(ev.type==='m.room.member'&&ev.state_key)R.members[ev.state_key]=R.members[ev.state_key]||{name:ev.content.displayname,av:ev.content.avatar_url,mem:ev.content.membership};
     R.events=[...old,...R.events];R.prev=j.end||null;if(!R.prev||!(j.chunk||[]).length){R.prev=null;R.histDone=true;}const box=$('msgs'),h=box.scrollHeight;rendered=null;const wb=wasBottom;wasBottom=false;renderChat();box.scrollTop=box.scrollHeight-h;wasBottom=wb&&false;
   }catch(e){$('eChat').textContent='Could not load history: '+e.message;$('eChat').style.display='block';}}
 let DRAFT={};try{DRAFT=JSON.parse(localStorage.getItem('drafts')||'{}')}catch(e){}
 function saveDraft(){if(!S.cur)return;const v=$('tMsg').value;if(v)DRAFT[S.cur]=v;else delete DRAFT[S.cur];try{localStorage.setItem('drafts',JSON.stringify(DRAFT))}catch(e){}}
-function openRoom(id){saveDraft();if(typeof hush==='function')hush();S.cur=id;rendered=null;show('vChat');const R=S.rooms[id];$('cName').textContent=roomName(R);avatarInto($('cAv'),{...R,name:roomName(R)});renderChat();markRead();paintLater();paintTermBtn();paintNote();paintFree();const tm=$('tMsg');tm.value=DRAFT[id]||'';tm.dispatchEvent(new Event('input'));}
+// Progress-card edits eat the event window: backfill until enough visible messages (max 5 pages).
+async function fillHistory(R){for(let i=0;i<5&&(R.prev||R.ctx)&&R.events.length<30&&S.cur===R.id;i++)await loadEarlier(R);}
+function openRoom(id){saveDraft();if(typeof hush==='function')hush();S.cur=id;rendered=null;show('vChat');renderList();const R=S.rooms[id];$('cName').textContent=roomName(R);avatarInto($('cAv'),{...R,name:roomName(R)});renderChat();markRead();paintLater();paintTermBtn();paintNote();paintFree();fillHistory(R);const tm=$('tMsg');tm.value=DRAFT[id]||'';tm.dispatchEvent(new Event('input'));}
 function markRead(){if(document.visibilityState!=='visible')return;const R=S.rooms[S.cur],l=R&&last(R);if(R&&R.unread){R.unread=0;}if(l&&!l.event_id.startsWith('~'))api('POST',`/_matrix/client/v3/rooms/${encodeURIComponent(R.id)}/receipt/m.read/${encodeURIComponent(l.event_id)}`,{}).catch(()=>{});}
+// Message edits (m.replace): keep the newest content per original event; used by progress cards.
+const isEdit=ev=>ev&&ev.type==='m.room.message'&&ev.content&&ev.content['m.relates_to']&&ev.content['m.relates_to'].rel_type==='m.replace';
+function takeEdit(R,ev){if(!isEdit(ev))return false;const id=ev.content['m.relates_to'].event_id,nc=ev.content['m.new_content'];if(!id||!nc)return true;
+  R.edits=R.edits||{};const o=R.edits[id];if(!o||o.ts<=ev.origin_server_ts){R.edits[id]={ts:ev.origin_server_ts,c:nc,ev:ev.sender};R.editRev=(R.editRev||0)+1;}return true;}
+const contentOf=(R,ev)=>{const e=R.edits&&R.edits[ev.event_id];return e&&e.ev===ev.sender?e.c:(ev.content||{});};
+function progressCard(d,p){d.classList.add('pg');const done=p.state==='done',fail=p.state==='failed';if(done)d.classList.add('ok');if(fail)d.classList.add('ko');
+  const pct=Math.max(0,Math.min(100,Math.round(done?100:+p.pct||0)));const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  let h='<div class="pt"><span>'+esc(p.title||'Task')+'</span><b>'+(done?'Done ✓':fail?'Failed ✗':pct+' %')+'</b></div><div class="pbar"><i style="width:'+pct+'%"></i></div>';
+  if(p.status)h+='<div class="pst">'+esc(p.status)+'</div>';
+  const st=Array.isArray(p.steps)?p.steps:[];if(st.length){const cur=+p.current||0;h+='<ul class="psteps">'+st.map((x,i)=>{const k=done||i<cur?'d':i===cur&&!fail?'c':i===cur&&fail?'x':'';return '<li class="'+k+'">'+(k==='d'?'✓ ':k==='c'?'▸ ':k==='x'?'✗ ':'○ ')+esc(x)+'</li>';}).join('')+'</ul>';}
+  d.innerHTML=h;}
+// Home screen: last real message stays; running task progress is an extra line under it.
+const runningProg=R=>{const ev=(R.events||[]).filter(e=>e.sender!==S.user).map(e=>contentOf(R,e)['loom.progress']).filter(p=>p&&p.state!=='done'&&p.state!=='failed');return ev[ev.length-1];};
+const lastText=R=>{const a=R.events||[];for(let i=a.length-1;i>=0;i--)if(!contentOf(R,a[i])['loom.progress'])return a[i];return null;};
+function progLine(R){const p=runningProg(R);if(!p)return '';const pct=Math.max(0,Math.min(100,Math.round(+p.pct||0)));
+  return '<span class="hpg"><span class="ht">'+esc(p.title||'Task')+'</span><span class="hb"><i style="width:'+pct+'%"></i></span><b>'+pct+' %</b></span>';}
+// Agent cards: todo list (updated in place) and question with checkboxes (answer = normal message with loom.answer).
+const QSEL={};
+function _todoCard(d,t){d.classList.add('cd','todo');const it=t.items||[],dn=new Set(t.done||[]);const cur=it.findIndex((x,i)=>!dn.has(i));
+  d.innerHTML='<div class="ch"><span></span><small>'+dn.size+' / '+it.length+'</small></div><ul class="cl"></ul>';d.querySelector('.ch span').textContent=t.title||'Todo';
+  const ul=d.querySelector('ul');it.forEach((x,i)=>{const li=document.createElement('li');li.className=dn.has(i)?'dn':i===cur?'cur':'';li.innerHTML='<i class="bx">'+(dn.has(i)?'✓':'')+'</i><span></span>';li.lastChild.textContent=x;ul.appendChild(li);});}
+function _questionCard(d,q,ev,R){d.classList.add('cd','qq');const ans=R.events.find(e=>e.sender===S.user&&e.content&&e.content['loom.answer']&&e.content['loom.answer'].to===ev.event_id);
+  const sel=QSEL[ev.event_id]=QSEL[ev.event_id]||new Set();const picked=ans?new Set(ans.content['loom.answer'].choices||[]):sel;
+  d.innerHTML='<div class="ch"><span>'+esc(roomName(R))+' asks</span><small>'+(ans?'answered':q.multi===false?'pick one':'pick one or more')+'</small></div><div class="qt"></div>';d.querySelector('.qt').textContent=q.question||'';
+  (q.options||[]).forEach(o=>{const b=document.createElement('button');b.className='opt'+(picked.has(o)?' on':'');b.disabled=!!ans;b.innerHTML='<i class="bx">'+(picked.has(o)?'✓':'')+'</i><span></span>';b.lastChild.textContent=o;
+    b.onclick=e=>{e.stopPropagation();if(q.multi===false)sel.clear();if(sel.has(o))sel.delete(o);else sel.add(o);rendered=null;renderChat();};d.appendChild(b);});
+  if(!ans){const s=document.createElement('button');s.className='qsend';s.textContent='Send answer';s.disabled=!sel.size;
+    s.onclick=async e=>{e.stopPropagation();const ch=(q.options||[]).filter(o=>sel.has(o));if(!ch.length)return;s.disabled=true;
+      try{await sendContent({msgtype:'m.text',body:'Answer to "'+(q.question||'')+'": '+ch.join(', '),'loom.answer':{to:ev.event_id,choices:ch}});}catch(_){s.disabled=false;}};d.appendChild(s);}}
 function renderChat(){
   const R=S.rooms[S.cur];if(!R)return;const box=$('msgs');
-  const key=R.events.length+'|'+(last(R)||{}).event_id+'|'+R.typing+'|'+JSON.stringify(R.reads||{});if(key===rendered)return;rendered=key;
+  const key=(R.editRev||0)+'|'+R.events.length+'|'+(last(R)||{}).event_id+'|'+R.typing+'|'+JSON.stringify(R.reads||{});if(key===rendered)return;rendered=key;
   const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;
   box.innerHTML='';let prevDay='';
-  if(R.prev){const lb=document.createElement('button');lb.className='more';lb.style.alignSelf='center';lb.textContent='Load earlier messages';lb.onclick=()=>loadEarlier(R);box.appendChild(lb);}
+  if(R.prev||R.ctx){const lb=document.createElement('button');lb.className='more';lb.style.alignSelf='center';lb.textContent='Load earlier messages';lb.onclick=()=>loadEarlier(R);box.appendChild(lb);}
+  // Running progress cards stay visible: compact strip pinned at the top of the chat; tap = jump to the card.
+  {const run=R.events.filter(e=>e.sender!==S.user&&!e.event_id.startsWith('~')).map(e=>[e,contentOf(R,e)['loom.progress']]).filter(([e,p])=>p&&p.state!=='done'&&p.state!=='failed').slice(-2);
+   if(run.length){const st=document.createElement('div');st.className='pstick';
+     for(const [e,p] of run){const r=document.createElement('button');const pct=Math.max(0,Math.min(100,Math.round(+p.pct||0)));
+       r.innerHTML='<span class="pn"></span><span class="pb"><i style="width:'+pct+'%"></i></span><b>'+pct+' %</b>';r.querySelector('.pn').textContent=p.title||'Task';
+       r.onclick=()=>{const el=document.getElementById('ev-'+e.event_id);if(el)el.scrollIntoView({block:'center',behavior:'smooth'});};st.appendChild(r);}
+     box.appendChild(st);}}
   for(const ev of R.events){
     const day=new Date(ev.origin_server_ts).toDateString();
     if(day!==prevDay){const t=document.createElement('div');t.className='ts';t.textContent=day===new Date().toDateString()?'Today':new Date(ev.origin_server_ts).toLocaleDateString();box.appendChild(t);prevDay=day;}
-    const c=ev.content||{},d=document.createElement('div');d.className='b '+(ev.sender===S.user?'me':'ag');
-    if(c.msgtype==='m.file'||c.msgtype==='m.video'||c.msgtype==='m.audio'){const a=document.createElement('button');a.className='more';a.textContent='Download: '+(c.body||'file');a.style.color='inherit';a.onclick=()=>downloadFile(c);d.appendChild(a);}
+    const c=contentOf(R,ev),d=document.createElement('div');d.className='b '+(ev.sender===S.user?'me':'ag');
+    if(c['loom.progress']&&ev.sender!==S.user){progressCard(d,c['loom.progress']);d.id='ev-'+ev.event_id;}
+    else if(c['loom.todo']&&ev.sender!==S.user)todoCard(d,c['loom.todo']);
+    else if(c['loom.question']&&ev.sender!==S.user)questionCard(d,c['loom.question'],ev,R);
+    else if(c['loom.answer']&&ev.sender===S.user){const body=document.createElement('div');body.className='body';body.textContent='✓ '+(c['loom.answer'].choices||[]).join(', ');d.appendChild(body);}
+    else if(c.msgtype==='m.file'||c.msgtype==='m.video'||c.msgtype==='m.audio'){d.appendChild(fileCard(c));}
     else if(c.msgtype==='m.image'){d.classList.add('img');const i=new Image();i.alt=c.body||'image';d.appendChild(i);i.onload=()=>{if(wasBottom)box.scrollTop=1e9;};i.onclick=()=>zoomImg(i.src);media(c.url).then(u=>{if(u)i.src=u;});}
     else{
       const body=document.createElement('div');body.className='body';body.innerHTML=linkify(c.body||'');d.appendChild(body);
@@ -312,11 +393,13 @@ function renderChat(){
       if(lines>8&&!openFold.has(ev.event_id)){d.classList.add('fold');{const h=document.createElement('div');h.className='hint';h.textContent='▾ Tap to read more';d.appendChild(h);}
         d.addEventListener('click',e=>{if(!d.classList.contains('fold')||e.target.closest('a,button')||String(getSelection()))return;openFold.add(ev.event_id);d.classList.remove('fold');const h=d.querySelector('.hint');if(h)h.remove();});}
     }
-    d.title=hhmm(ev.origin_server_ts);{const tm=document.createElement('div');tm.className='tm num';const dt=new Date(ev.origin_server_ts);tm.textContent=dt.toTimeString().slice(0,5);d.appendChild(tm);}
+    d.title=hhmm(ev.origin_server_ts);{const tm=document.createElement('div');tm.className='tm num';const dt=new Date(ev.origin_server_ts);tm.textContent=(ev.pending?'🕓 waiting for connection · ':'')+dt.toTimeString().slice(0,5);d.appendChild(tm);}
     if(ev.sender===S.user&&!ev.event_id.startsWith('~')){let lp;
       const go=async()=>{if(window._asking)return;window._asking=1;clearTimeout(lp);const ok=await ask('Delete this message?');setTimeout(()=>window._asking=0,300);if(ok)redact(ev.event_id);};
-      d.addEventListener('contextmenu',e=>{e.preventDefault();go();});
-      d.addEventListener('touchstart',()=>{lp=setTimeout(go,600);},{passive:true});
+      // Long-press on the text = select/copy; long-press elsewhere in the bubble (time, margins) = delete.
+      const onText=e=>e.target&&e.target.closest&&e.target.closest('.body');
+      d.addEventListener('contextmenu',e=>{if(onText(e))return;e.preventDefault();go();});
+      d.addEventListener('touchstart',e=>{if(onText(e))return;lp=setTimeout(go,600);},{passive:true});
       for(const x of ['touchend','touchmove','touchcancel'])d.addEventListener(x,()=>clearTimeout(lp),{passive:true});}
     box.appendChild(d);
     const who=Object.entries(R.reads||{}).filter(([u,e])=>e===ev.event_id).map(([u])=>u);
@@ -335,7 +418,13 @@ $('bBack').onclick=()=>window.loomBack();
 $('tMsg').addEventListener('input',saveDraft);
 
 const ta=$('tMsg');
-ta.oninput=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px';$('bSend').disabled=!ta.value.trim();};
+ta.oninput=()=>{ta.parentNode.classList.toggle('typing',!!ta.value);ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,Math.round(innerHeight*.4))+'px';$('bSend').disabled=!ta.value.trim();};
+let CUT={};try{CUT=JSON.parse(localStorage.getItem('cut')||'{}')}catch(e){}
+const kept=(R,ev)=>!(CUT[R.id]&&ev.origin_server_ts<=CUT[R.id]);
+async function wipeRoom(){const R=S.rooms[S.cur];if(!R||window._asking)return;window._asking=1;
+  const ok=await ask('Clear this conversation in LoomChat? (Messages stay on the server and in Element.)');setTimeout(()=>window._asking=0,300);if(!ok)return;
+  const l=last(R);CUT[R.id]=Math.max(Date.now(),l?l.origin_server_ts||0:0);try{localStorage.setItem('cut',JSON.stringify(CUT))}catch(e){}
+  R.events=[];R.prev=null;R.histDone=true;R.ctx=false;R.unread=0;rendered=null;renderChat();renderList();}
 async function redact(id){const R=S.rooms[S.cur];
   try{await api('PUT',`/_matrix/client/v3/rooms/${encodeURIComponent(R.id)}/redact/${encodeURIComponent(id)}/${txn()}`,{});R.events=R.events.filter(e=>e.event_id!==id);rendered=null;renderChat();}
   catch(e){$('eChat').textContent='Not deleted: '+e.message;$('eChat').style.display='block';}}
@@ -347,11 +436,25 @@ async function editNote(){const R=S.rooms[S.cur];if(!R)return;const v=await askT
 function paintFree(){const R=S.rooms[S.cur];const b=$('bFree');if(!R||!b)return;b.classList.toggle('on',!!R.free);}
 async function toggleFree(){const R=S.rooms[S.cur];const on=!R.free;R.free=on;paintFree();
   const u=`/_matrix/client/v3/user/${encodeURIComponent(S.user)}/rooms/${encodeURIComponent(R.id)}/tags/u.free`;
-  if(on)R.freeTs=Date.now();try{if(on)await api('PUT',u,{order:0.9,ts:R.freeTs});else await api('DELETE',u);}catch(e){R.free=!on;paintFree();$('eChat').textContent='Free flag not saved: '+e.message;$('eChat').style.display='block';}}
+  if(on)R.freeTs=Date.now();if(on&&R.later){R.later=false;paintLater();api('DELETE',u.replace(/u\.free$/,'u.later')).catch(()=>{});}try{if(on)await api('PUT',u,{order:0.9,ts:R.freeTs});else await api('DELETE',u);}catch(e){R.free=!on;paintFree();$('eChat').textContent='Free flag not saved: '+e.message;$('eChat').style.display='block';}}
 function paintLater(){const R=S.rooms[S.cur];const b=$('bLater');if(!R||!b)return;b.style.color=R.later?'var(--wait)':'var(--mute)';b.querySelector('path').setAttribute('fill',R.later?'currentColor':'none');}
 async function toggleLater(){const R=S.rooms[S.cur];const on=!R.later;R.later=on;paintLater();
   const u=`/_matrix/client/v3/user/${encodeURIComponent(S.user)}/rooms/${encodeURIComponent(R.id)}/tags/u.later`;
   try{if(on)await api('PUT',u,{order:0.5});else await api('DELETE',u);}catch(e){R.later=!on;paintLater();$('eChat').textContent='Pin not saved: '+e.message;$('eChat').style.display='block';}}
+let OUTBOX=[];try{OUTBOX=JSON.parse(localStorage.getItem('outbox')||'[]')}catch(e){}
+function saveOutbox(){try{localStorage.setItem('outbox',JSON.stringify(OUTBOX))}catch(e){}}
+const isNetErr=e=>e instanceof TypeError||/fetch|network|abort|timed? ?out|load failed/i.test((e&&e.message||'')+(e&&e.name||''));
+function addPending(R){for(const o of OUTBOX)if(o.room===R.id&&!R.events.some(e=>e.event_id==='~'+o.t))R.events.push({event_id:'~'+o.t,sender:S.user,origin_server_ts:o.ts,content:o.content,type:'m.room.message',pending:true});}
+let flushing=false;
+async function flushOutbox(){if(flushing||!OUTBOX.length||!S.token)return;flushing=true;
+  try{for(const o of [...OUTBOX]){let j;try{j=await api('PUT',`/_matrix/client/v3/rooms/${encodeURIComponent(o.room)}/send/m.room.message/${o.t}`,o.content);}catch(e){if(isNetErr(e))break;j=null;}
+    OUTBOX=OUTBOX.filter(x=>x!==o);saveOutbox();const R=S.rooms[o.room];if(!R)continue;
+    const L=R.events.find(e=>e.event_id==='~'+o.t);
+    if(j&&L){if(R.events.some(e=>e.event_id===j.event_id))R.events=R.events.filter(e=>e!==L);else{L.event_id=j.event_id;delete L.pending;}}
+    else if(!j&&L){R.events=R.events.filter(e=>e!==L);$('eChat').textContent='Not sent (queued message rejected by server)';$('eChat').style.display='block';}
+    if(R.id===S.cur){rendered=null;renderChat();}}}
+  finally{flushing=false;}}
+window.addEventListener('online',()=>flushOutbox());setInterval(()=>flushOutbox(),10000);
 function txn(){return 'lc'+Date.now()+Math.random().toString(36).slice(2,7);}
 async function sendContent(content,roomId){
   const R=S.rooms[roomId||S.cur],t=txn();
@@ -359,17 +462,21 @@ async function sendContent(content,roomId){
   const local={event_id:'~'+t,sender:S.user,origin_server_ts:Date.now(),content,type:'m.room.message'};
   R.events.push(local);if(R.id===S.cur){rendered=null;renderChat();$('msgs').scrollTop=1e9;}
   try{const j=await api('PUT',`/_matrix/client/v3/rooms/${encodeURIComponent(R.id)}/send/m.room.message/${t}`,content);
-    local.event_id=j.event_id;R.events=R.events.filter((e,i,a)=>a.findIndex(x=>x.event_id===e.event_id)===i);}
-  catch(e){R.events=R.events.filter(x=>x!==local);rendered=null;renderChat();$('eChat').textContent='Not sent: '+e.message;$('eChat').style.display='block';throw e;}
+    local.event_id=j.event_id;const n0=R.events.length;R.events=R.events.filter((e,i,a)=>a.findIndex(x=>x.event_id===e.event_id)===i);if(R.events.length!==n0&&R.id===S.cur){rendered=null;renderChat();}}
+  catch(e){if(isNetErr(e)&&!content.url){local.pending=true;OUTBOX.push({t,room:R.id,content,ts:local.origin_server_ts});saveOutbox();rendered=null;renderChat();return;}
+    R.events=R.events.filter(x=>x!==local);rendered=null;renderChat();$('eChat').textContent='Not sent: '+e.message;$('eChat').style.display='block';throw e;}
 }
-$('bSend').onclick=async()=>{const v=ta.value.trim();if(!v)return;ta.value='';ta.oninput();try{await sendContent({msgtype:'m.text',body:v});}catch(e){ta.value=v;ta.oninput();}};
+$('bSend').onclick=async()=>{const v=ta.value.trim();if(!v)return;
+  // Blur first: the Android keyboard re-commits its pending word into a cleared field. Then drop the saved draft.
+  const f=document.activeElement===ta;ta.blur();ta.value='';ta.oninput();saveDraft();if(f)setTimeout(()=>{if(ta.value===v)ta.value='';ta.oninput();saveDraft();ta.focus();},0);
+  try{await sendContent({msgtype:'m.text',body:v});}catch(e){ta.value=v;ta.oninput();saveDraft();}};
 ta.addEventListener('paste',e=>{
   const files=[...((e.clipboardData&&e.clipboardData.items)||[])].filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean);
   if(!files.length)return;e.preventDefault();
   const named=files.map((f,i)=>f.name&&f.name!=='image.png'?f:new File([f],`pasted-${Date.now()}-${i}.${(f.type.split('/')[1]||'png')}`,{type:f.type}));
   sendFiles({files:named,set value(v){}});
 });
-ta.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('bSend').click();}};
+ta.onkeydown=e=>{if(e.key!=='Enter'||e.isComposing)return;const pc=!window.LoomNative&&matchMedia('(pointer:fine)').matches;if(e.ctrlKey||e.metaKey||(pc&&!e.shiftKey)){e.preventDefault();$('bSend').click();}};
 $('bImg').onclick=()=>$('fImg').click();$('bPic').onclick=()=>$('fPic').click();
 $('fImg').onchange=()=>sendFiles($('fImg'));$('fPic').onchange=()=>sendFiles($('fPic'));
 async function sendFiles(inp){
@@ -388,12 +495,14 @@ let userT=0;for(const ev of ['touchmove','wheel','touchstart'])$('msgs').addEven
 $('msgs').addEventListener('scroll',()=>{if(Date.now()-userT<1500){const b=$('msgs');wasBottom=b.scrollHeight-b.scrollTop-b.clientHeight<80;}});
 new ResizeObserver(()=>{if(S.cur&&wasBottom)$('msgs').scrollTop=1e9;}).observe($('msgs'));
 for(const b of document.querySelectorAll('.acts button'))b.onclick=async()=>{if(b.dataset.t==='!cmd ESC'&&(AG[S.cur]||{}).state==='asleep'){$('eChat').textContent='This agent is asleep: nothing to stop.';$('eChat').style.display='block';setTimeout(()=>$('eChat').style.display='none',3000);return;}if(b.dataset.c&&!(await ask(b.dataset.c)))return;sendContent({msgtype:'m.text',body:b.dataset.t}).catch(()=>{});};
-$('bLater').onclick=toggleLater;$('cNote').onclick=editNote;$('bFree').onclick=toggleFree;$('cTag').onclick=editProj;
+/* Copy as plain text only: the HTML flavour drops pre-wrap line breaks in apps that paste HTML. */
+document.addEventListener('copy',e=>{const t=String(getSelection()||'');if(!t||!e.clipboardData)return;e.clipboardData.setData('text/plain',t);e.preventDefault();});
+$('bLater').onclick=toggleLater;$('bWipe').onclick=wipeRoom;$('cNote').onclick=editNote;$('bFree').onclick=toggleFree;$('cTag').onclick=editProj;
 
-/* ---------- optional Loom API: quota, agent status, terminal ---------- */
-/* Optional Loom API (quota, agent status, terminal, !cmd). Empty = those features stay hidden. */
+/* ---------- optional Loom API: quota, agent status, terminal, !cmd. Empty = those features stay hidden. ---------- */
 let LAPI='';try{LAPI=localStorage.getItem('lapi')||''}catch(e){}
 if(!LAPI)document.documentElement.classList.add('nolapi');
+try{$('lApi').value=LAPI;}catch(e){}
 let AG={};
 async function lapi(p){const r=await fetch(LAPI+p,{headers:{'Authorization':'Bearer '+S.token}});if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
 async function loomPoll(){
@@ -467,7 +576,7 @@ function pushNative(rs){
   const k=JSON.stringify([sc,wd]);if(k===lastNat)return;lastNat=k;
   try{NAT.setShortcuts(JSON.stringify(sc));NAT.widget(JSON.stringify(wd));}catch(e){}
 }
-document.addEventListener('visibilitychange',()=>{if(termTimer){if(document.visibilityState!=='visible'){clearInterval(termTimer);termTimer=-1;}else if(termTimer===-1){termTimer=setInterval(termTick,1000);}}if(document.visibilityState==='visible'&&S.cur)markRead();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.token&&S.syncing){GEN++;S.syncing=false;syncLoop();}if(termTimer){if(document.visibilityState!=='visible'){clearInterval(termTimer);termTimer=-1;}else if(termTimer===-1){termTimer=setInterval(termTick,1000);}}if(document.visibilityState==='visible'&&S.cur)markRead();});
 /* ---------- share from other apps ---------- */
 let SHARE=null;
 function takeShare(){try{const j=window.LoomNative&&window.LoomNative.takeShare&&window.LoomNative.takeShare();if(j){SHARE=JSON.parse(j);if(S.cur&&!termTimer)window.loomBack();renderList();}}catch(e){}}
@@ -483,7 +592,7 @@ async function deliverShare(roomId){
   }
   if(sh.text)await sendContent({msgtype:'m.text',body:sh.text},roomId).catch(()=>{});
 }
-function start(){show('vList');syncLoop();loomPoll();takeShare();try{const pr=window.LoomNative&&window.LoomNative.takePendingRoom();if(pr)window.loomOpen(pr);}catch(e){}}
+function start(){show('vList');loadCache();syncLoop();loomPoll();takeShare();try{const pr=window.LoomNative&&window.LoomNative.takePendingRoom();if(pr)window.loomOpen(pr);}catch(e){}}
 if(S.token)start();else show('vLogin');
 </script><div class="zv" id="zv" hidden><button id="zvX" aria-label="Close">✕</button><img id="zvI" alt=""></div>
 <script>

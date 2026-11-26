@@ -46,9 +46,12 @@ public class MainActivity extends Activity {
         });
         pont = new Pont(this);
         web.addJavascriptInterface(pont, "LoomNative");
+        SyncService.setPing(() -> js("window.loomSyncPing && window.loomSyncPing()"));
         setContentView(web);
         if (b == null || web.restoreState(b) == null) web.loadUrl("file:///android_asset/index.html");
         handleRoom(getIntent());
+        if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 3);
     }
 
     void js(String code) { runOnUiThread(() -> web.evaluateJavascript(code, null)); }
@@ -126,6 +129,11 @@ public class MainActivity extends Activity {
             pending = null;
         } else super.onActivityResult(req, res, data);
     }
+
+    @Override protected void onResume() { super.onResume(); SyncService.visible++;
+        SyncService.clearMessages(this); }
+    @Override protected void onPause() { SyncService.visible = Math.max(0, SyncService.visible - 1); super.onPause(); }
+    @Override protected void onDestroy() { SyncService.setPing(null); super.onDestroy(); }
 
     @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); web.saveState(o); }
 

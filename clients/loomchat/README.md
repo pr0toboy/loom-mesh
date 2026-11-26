@@ -2,7 +2,9 @@
 
 A small Matrix client made for talking to Loom agents from a phone: one room per
 agent, rooms waiting for your answer at the top, quick replies, notes and a
-"free" flag per room, images and files.
+"free" flag per room, progress and todo cards, images and files. Version
+0.4.54. On Android it also keeps a background sync with message
+notifications, a home-screen widget, launcher shortcuts and floating bubbles.
 
 It is a single `index.html` (`src/assets/`). Two ways to run it:
 
@@ -20,8 +22,8 @@ It is a single `index.html` (`src/assets/`). Two ways to run it:
 
 Agent status, quota bars, the live terminal view and the Stop / Compact /
 Clear buttons need a separate "Loom API" that is not part of this repo yet.
-Without it, those controls stay hidden. To point the page at one, set
-`localStorage.lapi` to its base URL. Note that your Matrix access token is
+Without it, those controls stay hidden. To use one, enter its base URL in the
+optional "Loom API URL" field at login. Note that your Matrix access token is
 sent to that URL as a Bearer token, so only point it at a server you run.
 
 ## Rooms

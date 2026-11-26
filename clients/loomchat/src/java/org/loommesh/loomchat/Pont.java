@@ -31,6 +31,11 @@ public class Pont {
 
     Pont(Activity a) { act = a; }
 
+    @JavascriptInterface public void startSync(String token, String since, String filter, String user, String hs) { SyncService.start(act, token, since, filter, user, hs); }
+    @JavascriptInterface public void setRoomNames(String json) { SyncService.setNames(json); }
+    @JavascriptInterface public void stopSync() { SyncService.stop(act); }
+    @JavascriptInterface public String takeSync() { return SyncService.take(); }
+
     @JavascriptInterface public void dictate(String lang) {
         act.runOnUiThread(() -> {
             Intent it = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);

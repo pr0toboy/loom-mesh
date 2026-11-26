@@ -193,6 +193,7 @@ This mesh solves three concrete problems:
 | **Hooks** | Scope enforcement, inbox on session start, autonomy | `hooks/`, `autonomy/hooks/` |
 | **Autonomy** | Self-directed runs: board, coordinator, night window | `autonomy/` |
 | **Matrix bridge** | Chat facade — drive agents from any Matrix client | `bridges/matrix/bridge.py` (pure stdlib) |
+| **LoomChat** | Optional Matrix client built for agent rooms (web page or Android APK) | `clients/loomchat/` |
 | **Config** | One `mesh.toml`, validated before anything runs | `config_schema/`, applied by `bootstrap.sh` |
 | **Network** | Cross-host with no public port | Tailscale, or any network you already trust — **not provided here** |
 
@@ -300,6 +301,32 @@ In the original deployment the API listens on the VPN interface only, and nothin
 - **Pro**: zero internet exposure. Token-bearer auth on top of WireGuard mutual auth = layered.
 - **Con**: requires every device that wants to participate to be on the tailnet. Not a problem for a personal mesh.
 
+## LoomChat (optional client)
+
+Any Matrix client works with the bridge. `clients/loomchat/` is a small client
+made for agent rooms: rooms waiting for your answer sorted first, quick
+replies, per-room notes and a "free" flag, progress and todo cards posted by
+agents, images and files, a home-screen widget, launcher shortcuts and floating
+bubbles. Version 0.4.54 adds background sync with message notifications on
+Android, an offline outbox, and a two-pane layout on wide screens.
+
+It is one `index.html`, so it runs two ways:
+
+- **Web**: `cp .env.chat.example .env.chat` (set `LOOM_REG_TOKEN`), then
+  `docker compose -f docker-compose.chat.yml --env-file .env.chat up -d`
+  serves the page next to a Conduit homeserver.
+- **Android**: install an Android SDK (platform 34, build-tools 35.0.0), then
+  `ANDROID_SDK=/path/to/sdk clients/loomchat/build.sh`. No Gradle; a signing
+  key is generated in `clients/loomchat/keys/` on first run (git-ignored).
+  Sideload `clients/loomchat/build/loomchat-<version>.apk` (allow installs
+  from unknown sources).
+
+At login, enter your homeserver's HTTPS URL (blank = the server that serves
+the page) and, optionally, a **Loom API** URL. The Loom API powers agent
+status, quota bars and the live terminal view; it is not in this repo yet, and
+without it those controls stay hidden. Your Matrix access token is sent to it,
+so only point it at a server you run. Details: `clients/loomchat/README.md`.
+
 ## Iteration history (sanitized phases)
 
 | Phase | Delivered | What it added |
@@ -346,8 +373,10 @@ first hour:
 - **The network layer.** No VPN, no reverse proxy, no firewall rules. The API
   binds to loopback by default and it is on you to decide what may reach it —
   `docs/operations.md` gives the minimum rule, not an installer.
-- **A chat homeserver.** The Matrix bridge connects to a homeserver you already
-  have; hosting one is a separate job with separate failure modes.
+- **A production chat homeserver.** The Matrix bridge connects to a homeserver
+  you already have. `docker-compose.chat.yml` starts a Conduit for trying
+  LoomChat, but hosting one for real is a separate job with separate failure
+  modes.
 - **The supervision layer of the original deployment** — heartbeat probes,
   restart watchdogs, context monitoring, the auto-compact policy. The phase
   table above is the history of that deployment, not an inventory of this

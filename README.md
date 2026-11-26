@@ -307,7 +307,7 @@ Any Matrix client works with the bridge. `clients/loomchat/` is a small client
 made for agent rooms: rooms waiting for your answer sorted first, quick
 replies, per-room notes and a "free" flag, progress and todo cards posted by
 agents, images and files, a home-screen widget, launcher shortcuts and floating
-bubbles. Version 0.4.54 adds background sync with message notifications on
+bubbles. Version 0.4.54 added background sync with message notifications on
 Android, an offline outbox, and a two-pane layout on wide screens.
 
 It is one `index.html`, so it runs two ways:

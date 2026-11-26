@@ -246,6 +246,7 @@ function ingest(j){
         const tx=ev.unsigned&&ev.unsigned.transaction_id;if(tx){R.events=R.events.filter(e=>e.event_id!=='~'+tx);const n=OUTBOX.length;OUTBOX=OUTBOX.filter(o=>o.t!==tx);if(n!==OUTBOX.length)saveOutbox();}
         if(ev.type==='m.room.message'&&ev.content&&ev.content.msgtype&&kept(R,ev)&&!R.events.some(e=>e.event_id===ev.event_id))R.events.push(ev);}
       addPending(R);
+      if(r.timeline.limited)healCards(R);
     }
     for(const ev of ((r.ephemeral&&r.ephemeral.events)||[]))
       {if(ev.type==='m.typing')R.typing=ev.content.user_ids.some(u=>u!==S.user);
@@ -261,7 +262,7 @@ function roomName(R){
   return (R.heroes||[]).join(', ')||'Room';
 }
 let cacheT=0;function saveCache(){const n=Date.now();if(n-cacheT<3000)return;cacheT=n;try{const rooms={};for(const [id,R] of Object.entries(S.rooms)){const c=Object.assign({},R,{typing:false});if(c.events.length>80){c.events=c.events.slice(-80);c.prev=null;c.histDone=false;c.ctx=true;}rooms[id]=c;}localStorage.setItem('cache',JSON.stringify({user:S.user,since:S.since,rooms}));if(window.LoomNative&&LoomNative.setRoomNames){const nm={};for(const R of Object.values(S.rooms))nm[R.id]=roomName(R);LoomNative.setRoomNames(JSON.stringify(nm));}}catch(e){}}
-function loadCache(){try{const c=JSON.parse(localStorage.getItem('cache')||'null');if(c&&c.user===S.user&&c.since&&!S.since){S.rooms=c.rooms||{};for(const R of Object.values(S.rooms)){if(!R.prev&&R.histDone&&(R.events||[]).length>=80){R.histDone=false;R.ctx=true;}}for(const R of Object.values(S.rooms))R.events=(R.events||[]).filter((e,i,a)=>!String(e.event_id).startsWith('~')&&a.findIndex(x=>x.event_id===e.event_id)===i);S.since=c.since;for(const R of Object.values(S.rooms))addPending(R);renderList();}}catch(e){}}
+function loadCache(){try{const c=JSON.parse(localStorage.getItem('cache')||'null');if(c&&c.user===S.user&&c.since&&!S.since){S.rooms=c.rooms||{};for(const R of Object.values(S.rooms)){if(!R.prev&&R.histDone&&(R.events||[]).length>=80){R.histDone=false;R.ctx=true;}}for(const R of Object.values(S.rooms))R.events=(R.events||[]).filter((e,i,a)=>!String(e.event_id).startsWith('~')&&a.findIndex(x=>x.event_id===e.event_id)===i);S.since=c.since;for(const R of Object.values(S.rooms)){addPending(R);R.healed={};}renderList();for(const R of Object.values(S.rooms))healCards(R);}}catch(e){}}
 async function syncLoop(){
   if(S.syncing)return;S.syncing=true;const g=GEN,tok=S.token;let fails=0;
   if(window.LoomNative&&LoomNative.takeSync){try{LoomNative.startSync(tok,S.since||'',FILTER,S.user||'',HS);}catch(e){}
@@ -326,10 +327,14 @@ async function loadEarlier(R){
     for(const ev of j.chunk||[])takeEdit(R,ev);
     const old=(j.chunk||[]).filter(ev=>!isEdit(ev)&&ev.type==='m.room.message'&&ev.content&&ev.content.msgtype&&kept(R,ev)&&!R.events.some(e=>e.event_id===ev.event_id)).reverse();
     for(const ev of j.chunk||[])if(ev.type==='m.room.member'&&ev.state_key)R.members[ev.state_key]=R.members[ev.state_key]||{name:ev.content.displayname,av:ev.content.avatar_url,mem:ev.content.membership};
-    R.events=[...old,...R.events];R.prev=j.end||null;if(!R.prev||!(j.chunk||[]).length){R.prev=null;R.histDone=true;}const box=$('msgs'),h=box.scrollHeight;rendered=null;const wb=wasBottom;wasBottom=false;renderChat();box.scrollTop=box.scrollHeight-h;wasBottom=wb&&false;
+    R.events=[...old,...R.events];R.prev=j.end||null;if(!R.prev||!(j.chunk||[]).length){R.prev=null;R.histDone=true;}const box=$('msgs'),h=box.scrollHeight;rendered=null;const wb=wasBottom;wasBottom=false;renderChat();box.scrollTop=box.scrollHeight-h;wasBottom=wb&&false;healCards(R);
   }catch(e){$('eChat').textContent='Could not load history: '+e.message;$('eChat').style.display='block';}}
 let DRAFT={};try{DRAFT=JSON.parse(localStorage.getItem('drafts')||'{}')}catch(e){}
 function saveDraft(){if(!S.cur)return;const v=$('tMsg').value;if(v)DRAFT[S.cur]=v;else delete DRAFT[S.cur];try{localStorage.setItem('drafts',JSON.stringify(DRAFT))}catch(e){}}
+// Edits lost in a sync gap (limited timeline) leave a finished card stuck as running: re-read its latest edit once.
+async function healCards(R){R.healed=R.healed||{};let ch=false;for(const e of (R.events||[])){if(e.sender===S.user||String(e.event_id).startsWith('~')||R.healed[e.event_id])continue;const p=contentOf(R,e)['loom.progress'];if(!p||p.state==='done'||p.state==='failed')continue;R.healed[e.event_id]=1;
+  try{const j=await api('GET',`/_matrix/client/v1/rooms/${encodeURIComponent(R.id)}/relations/${encodeURIComponent(e.event_id)}/m.replace?dir=b&limit=1`);for(const x of j.chunk||[]){const n=R.editRev;takeEdit(R,x);if(R.editRev!==n)ch=true;}}catch(err){}}
+  if(ch){renderList();if(S.cur===R.id)renderChat();}}
 // Progress-card edits eat the event window: backfill until enough visible messages (max 5 pages).
 async function fillHistory(R){for(let i=0;i<5&&(R.prev||R.ctx)&&R.events.length<30&&S.cur===R.id;i++)await loadEarlier(R);}
 function openRoom(id){saveDraft();if(typeof hush==='function')hush();S.cur=id;rendered=null;show('vChat');renderList();const R=S.rooms[id];$('cName').textContent=roomName(R);avatarInto($('cAv'),{...R,name:roomName(R)});renderChat();markRead();paintLater();paintTermBtn();paintNote();paintFree();fillHistory(R);const tm=$('tMsg');tm.value=DRAFT[id]||'';tm.dispatchEvent(new Event('input'));}

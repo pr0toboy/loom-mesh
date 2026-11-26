@@ -3,7 +3,7 @@
 A small Matrix client made for talking to Loom agents from a phone: one room per
 agent, rooms waiting for your answer at the top, quick replies, notes and a
 "free" flag per room, progress and todo cards, images and files. Version
-0.4.54. On Android it also keeps a background sync with message
+0.4.55. On Android it also keeps a background sync with message
 notifications, a home-screen widget, launcher shortcuts and floating bubbles.
 
 It is a single `index.html` (`src/assets/`). Two ways to run it:

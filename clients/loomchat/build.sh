@@ -5,8 +5,8 @@
 set -euo pipefail
 umask 077   # the signing key and its password must not be readable by other users
 ICI=$(cd "$(dirname "$0")" && pwd)
-VERSION_CODE=3
-VERSION_NAME=0.4.54
+VERSION_CODE=4
+VERSION_NAME=0.4.55
 SDK="${ANDROID_SDK:-$HOME/android-sdk}"
 export PATH="$PATH:$SDK/build-tools/35.0.0"   # system aapt2/zipalign win if present (ARM hosts)
 JAR="$SDK/platforms/android-34/android.jar"
